@@ -1,0 +1,82 @@
+.wordle-logo {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 4px;
+    background-color: transparent;
+    border-radius: 4px;
+}
+
+.logo-row {
+    display: flex;
+    gap: 3px;
+}
+
+.logo-tile {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    transition: transform 0.2s ease;
+}
+
+.wordle-logo:hover .logo-tile {
+    transform: scale(1.1);
+}
+
+.logo-tile.green {
+    background-color: var(--cell-green);
+}
+
+.logo-tile.yellow {
+    background-color: var(--cell-yellow);
+}
+
+.logo-tile.gray {
+    background-color: var(--cell-gray);
+}
+
+/* Animation on load */
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.logo-tile {
+    animation: popIn 0.3s ease;
+}
+
+.logo-row:nth-child(1) .logo-tile:nth-child(1) { animation-delay: 0.05s; }
+.logo-row:nth-child(1) .logo-tile:nth-child(2) { animation-delay: 0.1s; }
+.logo-row:nth-child(1) .logo-tile:nth-child(3) { animation-delay: 0.15s; }
+.logo-row:nth-child(2) .logo-tile:nth-child(1) { animation-delay: 0.2s; }
+.logo-row:nth-child(2) .logo-tile:nth-child(2) { animation-delay: 0.25s; }
+.logo-row:nth-child(2) .logo-tile:nth-child(3) { animation-delay: 0.3s; }
+.logo-row:nth-child(3) .logo-tile:nth-child(1) { animation-delay: 0.35s; }
+.logo-row:nth-child(3) .logo-tile:nth-child(2) { animation-delay: 0.4s; }
+.logo-row:nth-child(3) .logo-tile:nth-child(3) { animation-delay: 0.45s; }
+
+/* Responsive */
+@media (max-width: 640px) {
+    .logo-tile {
+        width: 12px;
+        height: 12px;
+    }
+    
+    .logo-row {
+        gap: 2px;
+    }
+    
+    .wordle-logo {
+        gap: 2px;
+    }
+}
+

@@ -1,16 +1,17 @@
-import { useState } from 'react'
-
-import './App.css'
-import Solver1 from './components/Solver1'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Solverwordle from './components/Solver-wordle';
+import WordleGameWrapper from './pages/WordleGameWrapper';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-    <Solver1 />
-    </>
-  )
+    <Router>
+      <Routes>
+        <Route path="/" element={<Solverwordle />} />
+        <Route path="/play" element={<WordleGameWrapper />} />
+      </Routes>
+    </Router>
+  );
 }
 
-export default App
+export default App;

@@ -1,0 +1,550 @@
+/* === CSS Variables for Theming === */
+:root[data-theme="dark"] {
+    --bg-primary: #121213;
+    --bg-secondary: #1a1a1b;
+    --bg-tertiary: #2a2a2b;
+    --text-primary: #ffffff;
+    --text-secondary: #d7dadc;
+    --text-tertiary: #818384;
+    --border-color: #3a3a3c;
+    --cell-empty-bg: transparent;
+    --cell-empty-border: #3a3a3c;
+    --cell-gray: #3a3a3c;
+    --cell-yellow: #c9b458;
+    --cell-green: #6aaa64;
+    --key-bg: #818384;
+    --key-hover: #9ca3a6;
+    --key-active: #6e7376;
+    --toggle-bg: #3a3a3c;
+    --toggle-border: #565758;
+    --toggle-hover: #565758;
+    --message-bg: rgba(250, 204, 21, 0.1);
+    --message-border: #facc15;
+    --message-text: #facc15;
+}
+
+:root[data-theme="light"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f5;
+    --bg-tertiary: #e5e5e5;
+    --text-primary: #1a1a1b;
+    --text-secondary: #4a4a4b;
+    --text-tertiary: #6a6a6b;
+    --border-color: #d3d6da;
+    --cell-empty-bg: #ffffff;
+    --cell-empty-border: #d3d6da;
+    --cell-gray: #787c7e;
+    --cell-yellow: #c9b458;
+    --cell-green: #6aaa64;
+    --key-bg: #d3d6da;
+    --key-hover: #b0b3b6;
+    --key-active: #8e9195;
+    --toggle-bg: #f5f5f5;
+    --toggle-border: #d3d6da;
+    --toggle-hover: #e5e5e5;
+    --message-bg: rgba(250, 204, 21, 0.15);
+    --message-border: #c9a400;
+    --message-text: #8e7200;
+}
+
+/* === Global Styles === */
+body{
+    margin: 0;
+    padding: 0;
+    font-family: 'Clear Sans', 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1{
+    font-size: 42px;
+    color: var(--text-primary);
+    font-weight: bold;
+    margin: 0;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+.title-with-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 16px;
+    margin: 10px 0 20px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.saved-indicator {
+    color: #6aaa64;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    animation: fadeInOut 2s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+@keyframes fadeInOut {
+    0%, 100% {
+        opacity: 0;
+    }
+    10%, 90% {
+        opacity: 1;
+    }
+}
+
+.reset-button {
+    background-color: var(--key-bg);
+    color: var(--text-primary);
+    border: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.reset-button:hover {
+    background-color: var(--key-hover);
+}
+
+.reset-button:active {
+    transform: scale(0.98);
+}
+
+/* === Container === */
+.container{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.game{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 50px;
+    margin-top: 30px;
+    background: transparent;
+    width: 100%;
+}
+
+
+/* === Grid Styles === */
+.grid{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.row {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+}
+
+.cell {
+    width: 76px;
+    height: 76px;
+    font-size: 36px;
+    font-weight: 700;
+    font-family: 'Clear Sans', 'Helvetica Neue', Arial, sans-serif;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 76px;
+    border: 2px solid var(--cell-empty-border);
+    background-color: var(--cell-empty-bg);
+    color: var(--text-primary);
+    border-radius: 0;
+    user-select: none;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* Empty cell styling */
+.cell:not(.green):not(.yellow):not(.gray) {
+    background-color: var(--cell-empty-bg);
+    border-color: var(--cell-empty-border);
+}
+
+/* Active cell (where cursor is) */
+.cell.active {
+    border-color: var(--text-tertiary);
+    animation: pulse-border 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+    0%, 100% {
+        border-color: var(--text-tertiary);
+    }
+    50% {
+        border-color: var(--key-bg);
+    }
+}
+
+/* Letter pop animation when typing */
+.cell.pop {
+    animation: pop-letter 0.15s ease-in-out;
+}
+
+@keyframes pop-letter {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Removed flip animation - colors persist without animation */
+
+/* Tile color states - matching Wordle exactly */
+.cell.green {
+    background-color: var(--cell-green);
+    border-color: var(--cell-green);
+    color: #ffffff;
+}
+
+.cell.yellow {
+    background-color: var(--cell-yellow);
+    border-color: var(--cell-yellow);
+    color: #ffffff;
+}
+
+.cell.gray {
+    background-color: var(--cell-gray);
+    border-color: var(--cell-gray);
+    color: #ffffff;
+}
+
+/* Hover effects */
+.cell:hover:not(.green):not(.yellow):not(.gray):not(.active) {
+    border-color: var(--key-hover);
+    background-color: var(--bg-tertiary);
+}
+
+.cell:active {
+    transform: scale(0.95);
+}
+
+/* === Keyboard === */
+.keyboard {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  max-width: 638px;
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+.keyboard-key {
+    border: none;
+    height: 58px;
+    min-width: 43px;
+    padding: 0 12px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Clear Sans', 'Helvetica Neue', Arial, sans-serif;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.1s ease-in-out;
+    background-color: var(--key-bg);
+    color: var(--text-primary);
+    text-transform: uppercase;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.keyboard-key:hover {
+    background-color: var(--key-hover);
+}
+
+.keyboard-key:active {
+    transform: scale(0.95);
+    background-color: var(--key-active);
+}
+
+/* Special keys styling */
+.keyboard-key.enter-key,
+.keyboard-key.backspace-key {
+    font-size: 12px;
+    min-width: 80px;
+    padding: 0 16px;
+}
+
+/* Keyboard key states matching grid colors */
+.keyboard-key.key-green {
+    background-color: var(--cell-green);
+    color: #ffffff;
+}
+
+.keyboard-key.key-yellow {
+    background-color: var(--cell-yellow);
+    color: #ffffff;
+}
+
+.keyboard-key.key-gray {
+    background-color: var(--cell-gray);
+    color: #ffffff;
+}
+
+/* === Suggestions === */
+.left-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.right-panel {
+    min-width: 280px;
+    max-width: 320px;
+    padding: 24px;
+    background-color: var(--bg-secondary);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-color);
+    align-self: flex-start;
+}
+
+.right-panel h3 {
+    margin-bottom: 15px;
+    color: var(--text-primary);
+    font-size: 20px;
+}
+
+.suggestions-title {
+    color: var(--text-secondary);
+    font-size: 18px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.suggestions-container {
+    margin-top: 10px;
+}
+
+.suggestion-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    padding: 8px 12px;
+    background-color: var(--bg-tertiary);
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.suggestion-item:hover {
+    background-color: var(--border-color);
+}
+
+.suggestion-rank {
+    color: var(--text-tertiary);
+    margin-right: 10px;
+    font-weight: bold;
+    min-width: 20px;
+}
+
+.suggestion-word {
+    color: var(--text-secondary);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.loading-spinner {
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+}
+
+.no-suggestions {
+    color: var(--text-tertiary);
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+}
+
+/* === Message === */
+.message {
+  color: var(--message-text);
+  margin-bottom: 15px;
+  font-weight: bold;
+  text-align: center;
+  padding: 10px;
+  background-color: var(--message-bg);
+  border-radius: 4px;
+  border-left: 3px solid var(--message-border);
+}
+
+/* === Responsive === */
+@media (max-width: 968px) {
+  .container {
+    justify-content: flex-start;
+    padding-top: 30px;
+  }
+
+  .game {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .right-panel {
+    max-width: 100%;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .grid {
+    transform: scale(0.95);
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .cell {
+    width: 70px;
+    height: 70px;
+    font-size: 32px;
+    line-height: 70px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 10px;
+    justify-content: flex-start;
+    padding-top: 20px;
+  }
+
+  .game {
+    margin-top: 20px;
+  }
+
+  .grid {
+    transform: scale(0.85);
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .cell {
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+    line-height: 60px;
+  }
+
+  .keyboard-key {
+    height: 50px;
+    min-width: 38px;
+    font-size: 12px;
+    padding: 0 8px;
+  }
+
+  .keyboard {
+    max-width: 100%;
+  }
+}
+
+/* Smooth transitions for all interactions */
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent text selection during animations */
+.cell.pop {
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Row stagger animation for reveal */
+.row {
+    animation: fade-in 0.3s ease-in-out;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Smooth color transitions */
+.cell.green,
+.cell.yellow,
+.cell.gray {
+    transition: background-color 0.3s ease-in-out, border-color 0.3s ease-in-out, color 0.3s ease-in-out;
+}
